@@ -5,6 +5,7 @@ from pathlib import Path
 import discord
 from discord.ext import commands
 from database import BotDB
+from keep_alive import start_keep_alive
 
 BASE_DIR = Path(__file__).resolve().parent
 CONFIG_PATH = BASE_DIR / "config.json"
@@ -113,10 +114,12 @@ bot = ModmailBot()
 
 
 async def main():
+    start_keep_alive()
+
     token = os.getenv("DISCORD_BOT_TOKEN") or config.get("token", "")
     if not token or token == "YOUR_BOT_TOKEN_HERE":
         raise RuntimeError(
-            "Set your bot token in config.json or the DISCORD_BOT_TOKEN environment variable before running main.py."
+            "Set DISCORD_BOT_TOKEN in your environment variables or config.json before running main.py."
         )
 
     async with bot:
